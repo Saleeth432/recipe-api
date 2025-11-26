@@ -8,11 +8,10 @@ const PORT = process.env.PORT || 3000;
 
 const dataFilePath = path.join(__dirname, 'data', 'recipes.json');
 
-// Middleware
-app.use(cors()); // Enable CORS for all routes
-app.use(express.json()); // Parse JSON request bodies
+app.use(cors()); 
+app.use(express.json()); 
 
-// Helper function to read recipes from file
+
 function readRecipes() {
   try {
     const data = fs.readFileSync(dataFilePath, 'utf8');
@@ -22,12 +21,11 @@ function readRecipes() {
   }
 }
 
-// Helper function to write recipes to file
 function writeRecipes(recipes) {
   fs.writeFileSync(dataFilePath, JSON.stringify(recipes, null, 2));
 }
 
-// POST /api/recipes - Add a new recipe
+
 app.post('/api/recipes', (req, res) => {
   const { title, ingredients, instructions, cookTime, difficulty } = req.body;
 
@@ -51,7 +49,7 @@ app.post('/api/recipes', (req, res) => {
   res.status(201).json(newRecipe);
 });
 
-// GET /api/recipes - Get all recipes
+
 app.get('/api/recipes', (req, res) => {
   try {
     const recipes = readRecipes();
@@ -61,7 +59,12 @@ app.get('/api/recipes', (req, res) => {
   }
 });
 
-// Start the server
+
 app.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`);
+  console.log(`Server running on port http://localhost:${PORT}`);
 });
+
+app.get('/', (req, res) => {
+  res.send('Recipe API is running');
+});
+
